@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jhunu's Emergency Support Desk</title>
+  <style>
+    :root {
+      --cream: #fff8ee;
+      --card: #ffffff;
+      --vermilion: #c83e2b;
+      --vermilion-dark: #9e2a1c;
+      --turmeric: #e6a117;
+      --turmeric-soft: #fff0c2;
+      --indigo: #1e2d4c;
+      --indigo-soft: #2e436e;
+      --text: #2a211d;
+      --muted: #6b5b53;
+      --border-ikat: #d9b88f;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--cream);
+      background-image:
+        radial-gradient(rgba(200, 62, 43, 0.06) 1px, transparent 1px),
+        radial-gradient(rgba(230, 161, 23, 0.08) 1px, transparent 1px);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      overflow-x: hidden;
+      padding-bottom: 48px;
+    }
+
+    /* Sambalpuri Ikat-inspired top & bottom border */
+    .ikat-strip {
+      height: 10px;
+      width: 100%;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--vermilion) 0px,
+        var(--vermilion) 14px,
+        var(--turmeric) 14px,
+        var(--turmeric) 22px,
+        var(--indigo) 22px,
+        var(--indigo) 36px,
+        var(--cream) 36px,
+        var(--cream) 42px
+      );
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 24px 16px;
+    }
+
+    /* Header */
+    header {
+      text-align: center;
+      margin-bottom: 28px;
+      padding: 24px 20px;
+      background: var(--card);
+      border: 2px solid var(--border-ikat);
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(30, 45, 76, 0.07);
+      position: relative;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--turmeric-soft);
+      color: var(--indigo);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--turmeric);
+      margin-bottom: 14px;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      background: #16a34a;
+      border-radius: 50%;
+      box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.7);
+      animation: pulse-green 1.8s infinite;
+    }
+
+    @keyframes pulse-green {
+      0% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.6); }
+      70% { box-shadow: 0 0 0 8px rgba(22, 163, 74, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0); }
+    }
+
+    h1 {
+      font-size: clamp(1.65rem, 5vw, 2.2rem);
+      color: var(--vermilion);
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.98rem;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    /* Section Cards */
+    .card {
+      background: var(--card);
+      border: 2px solid var(--border-ikat);
+      border-radius: 20px;
+      padding: 22px 20px;
+      margin-bottom: 22px;
+      box-shadow: 0 8px 20px rgba(30, 45, 76, 0.06);
+    }
+
+    .section-title {
+      font-size: 1.15rem;
+      color: var(--indigo);
+      font-weight: 700;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    /* Mood Slider */
+    .slider-wrap {
+      margin: 16px 0 12px;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      width: 100%;
+      height: 12px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #22c55e, var(--turmeric), var(--vermilion));
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--card);
+      border: 3px solid var(--indigo);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+      cursor: grab;
+      transition: transform 0.15s ease;
+    }
+
+    input[type="range"]::-webkit-slider-thumb:active {
+      transform: scale(1.15);
+      cursor: grabbing;
+    }
+
+    .slider-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 8px;
+      font-weight: 600;
+    }
+
+    .mood-output {
+      margin-top: 16px;
+      background: #fff9f0;
+      border: 1.5px dashed var(--vermilion);
+      border-radius: 14px;
+      padding: 16px;
+      transition: all 0.25s ease;
+    }
+
+    .mood-stage {
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--vermilion);
+      margin-bottom: 4px;
+    }
+
+    .mood-msg {
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    /* Emergency Laugh Button */
+    .panic-center {
+      text-align: center;
+    }
+
+    .panic-btn {
+      background: linear-gradient(135deg, var(--vermilion), #e05a3a);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 16px 28px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 0 var(--vermilion-dark), 0 14px 24px rgba(200, 62, 43, 0.3);
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      max-width: 100%;
+    }
+
+    .panic-btn:hover {
+      filter: brightness(1.05);
+    }
+
+    .panic-btn:active {
+      transform: translateY(5px);
+      box-shadow: 0 3px 0 var(--vermilion-dark), 0 6px 12px rgba(200, 62, 43, 0.25);
+    }
+
+    .reminder-box {
+      margin-top: 20px;
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--indigo);
+      color: #fff;
+      border-radius: 14px;
+      padding: 16px 18px;
+      font-size: 0.98rem;
+      font-weight: 500;
+      text-align: center;
+      box-shadow: inset 0 0 0 2px rgba(230, 161, 23, 0.5);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    /* Open When Grid */
+    .envelopes-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    @media (max-width: 520px) {
+      .envelopes-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .envelope-card {
+      background: #fffdf9;
+      border: 2px solid var(--border-ikat);
+      border-radius: 16px;
+      padding: 18px 14px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .envelope-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--vermilion), var(--turmeric), var(--indigo));
+    }
+
+    .envelope-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--vermilion);
+      box-shadow: 0 10px 18px rgba(200, 62, 43, 0.12);
+    }
+
+    .env-icon {
+      font-size: 1.9rem;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .env-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--indigo);
+    }
+
+    .env-hint {
+      font-size: 0.78rem;
+      color: var(--vermilion);
+      margin-top: 6px;
+      font-weight: 600;
+    }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(30, 45, 76, 0.65);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal {
+      background: var(--cream);
+      border: 3px solid var(--vermilion);
+      border-radius: 22px;
+      max-width: 440px;
+      width: 100%;
+      padding: 26px 22px;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+      animation: popUp 0.25s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+    }
+
+    @keyframes popUp {
+      from { transform: scale(0.85); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      color: var(--muted);
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .modal-icon {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+
+    .modal h3 {
+      color: var(--indigo);
+      font-size: 1.25rem;
+      margin-bottom: 10px;
+    }
+
+    .modal p {
+      color: var(--text);
+      font-size: 0.96rem;
+      margin-bottom: 14px;
+    }
+
+    /* Breathing Circle */
+    .breath-wrap {
+      margin: 18px auto 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .breath-circle {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--turmeric), var(--vermilion));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.95rem;
+      box-shadow: 0 0 0 10px rgba(230, 161, 23, 0.2);
+      transition: transform 4s ease-in-out;
+    }
+
+    /* Coupon Box */
+    .coupon-box {
+      background: #fff;
+      border: 2px dashed var(--turmeric);
+      border-radius: 14px;
+      padding: 16px;
+      margin: 14px 0;
+    }
+
+    .coupon-title {
+      font-weight: 800;
+      color: var(--vermilion);
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+
+    .claim-btn {
+      background: var(--indigo);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 11px 22px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .claim-btn:hover {
+      background: var(--indigo-soft);
+    }
+
+    .claim-btn.claimed {
+      background: #16a34a;
+      cursor: default;
+    }
+
+    /* Floating Particles */
+    .particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 999;
+      font-size: 1.4rem;
+      animation: floatUp linear forwards;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(0.8) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-220px) translateX(var(--drift)) scale(1.2) rotate(var(--rot));
+        opacity: 0;
+      }
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 10px;
+      padding: 0 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="ikat-strip"></div>
+
+  <div class="container">
+    <!-- Header -->
+    <header>
+      <div class="status-badge">
+        <span class="pulse-dot"></span>
+        Status: Always in Jhunu's corner
+      </div>
+      <h1>Welcome to Jhunu's Safe Space</h1>
+      <p class="subtitle">
+        Officially sponsored by your favorite human &amp; unlimited future panipuri dates.
+      </p>
+    </header>
+
+    <!-- Mood Slider Section -->
+    <section class="card">
+      <div class="section-title">How is the job hunt feeling today, Jhunu?</div>
+      <div class="section-desc">Drag the slider to report your current stress level to HQ.</div>
+
+      <div class="slider-wrap">
+        <input type="range" id="moodSlider" min="0" max="100" value="20" aria-label="Job hunt mood slider" />
+        <div class="slider-labels">
+          <span>CEO Energy</span>
+          <span>Chai Mode</span>
+          <span>Puri Beach</span>
+        </div>
+      </div>
+
+      <div class="mood-output" id="moodOutput">
+        <div class="mood-stage" id="moodStage">CEO Energy (Even HR is scared)</div>
+        <div class="mood-msg" id="moodMsg">
+          That's my girl! Walk into that interview like you already own the building—and save me a good spot in the parking lot.
+        </div>
+      </div>
+    </section>
+
+    <!-- Panic / Laugh Button Section -->
+    <section class="card panic-center">
+      <div class="section-title" style="justify-content: center;">Panipuri &amp; Instant Laugh Emergency</div>
+      <div class="section-desc">Press whenever work feels lonely, boring, or HR gets annoying.</div>
+
+      <button class="panic-btn" id="panicBtn" type="button">
+        <span>Click for Instant Love</span>
+        <span>&#10084;&#65039;</span>
+      </button>
+
+      <div class="reminder-box" id="reminderBox">
+        Tap the button above for your official reminder from HQ.
+      </div>
+    </section>
+
+    <!-- Open When Cards -->
+    <section class="card">
+      <div class="section-title">Open When... Postcards</div>
+      <div class="section-desc">Tap any card when you need a quick escape or a virtual hug.</div>
+
+      <div class="envelopes-grid">
+        <div class="envelope-card" onclick="openModal('rejection')">
+          <span class="env-icon">&#128236;</span>
+          <div class="env-title">Open when you get a rejection email</div>
+          <div class="env-hint">Tap to open</div>
+        </div>
+
+        <div class="envelope-card" onclick="openModal('miss')">
+          <span class="env-icon">&#128140;</span>
+          <div class="env-title">Open when you're alone &amp; miss me</div>
+          <div class="env-hint">Tap to open</div>
+        </div>
+
+        <div class="envelope-card" onclick="openModal('overwhelmed')">
+          <span class="env-icon">&#129495;</span>
+          <div class="env-title">Open when you feel overwhelmed</div>
+          <div class="env-hint">Tap to breathe</div>
+        </div>
+
+        <div class="envelope-card" onclick="openModal('treat')">
+          <span class="env-icon">&#127915;</span>
+          <div class="env-title">Open when you need a treat</div>
+          <div class="env-hint">Tap for coupon</div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Made with too much love (and extra teekha pani) just for Jhunu.
+    </footer>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal-overlay" id="modalOverlay" onclick="closeOnOverlay(event)">
+    <div class="modal" id="modalContent">
+      <button class="close-btn" onclick="closeModal()" aria-label="Close">&times;</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <div class="ikat-strip" style="position: fixed; bottom: 0; left: 0; z-index: 10;"></div>
+
+  <script>
+    // Mood Slider Logic
+    const moodSlider = document.getElementById('moodSlider');
+    const moodStage = document.getElementById('moodStage');
+    const moodMsg = document.getElementById('moodMsg');
+
+    const moodStages = [
+      {
+        max: 25,
+        stage: "CEO Energy (Even HR is scared)",
+        msg: "That's my girl! Walk into that interview like you already own the building—and save me a good spot in the parking lot."
+      },
+      {
+        max: 50,
+        stage: "Running on Chai & Hope",
+        msg: "Take a breath, sip some chai, maybe grab an Aloo Chop. You're doing way better than you think."
+      },
+      {
+        max: 75,
+        stage: "HR is Testing My Patience",
+        msg: "If one more recruiter asks 'Where do you see yourself in 5 years?' just say: 'At a panipuri stall with my boyfriend, minding my business.'"
+      },
+      {
+        max: 100,
+        stage: "Escaping to Puri Beach to live as a crab",
+        msg: "Abort mission! Shut the laptop for 10 minutes. I officially certify that today's job postings don't deserve your brain cells."
+      }
+    ];
+
+    moodSlider.addEventListener('input', (e) => {
+      const val = Number(e.target.value);
+      const match = moodStages.find(s => val <= s.max) || moodStages[3];
+      moodStage.textContent = match.stage;
+      moodMsg.textContent = match.msg;
+    });
+
+    // Panic Button Reminders & Confetti
+    const reminders = [
+      "Rejection emails are just HR accidentally hitting the wrong button because they were intimidated by your resume.",
+      "Job hunt rule #1: You are allowed to cry only if the panipuri bhaiya runs out of teekha pani.",
+      "Breaking News: A local genius named Jhunu is currently working too hard. Please hydrate immediately—this is a threat.",
+      "Why did the resume break up with the job portal? Too many 'we will get back to you' lies and zero commitment.",
+      "I'd compare you to a plate of gupchup, because you're spicy, sweet, unforgettable, and I always want more.",
+      "Fun fact: My favorite notification isn't a job offer—it's your text.",
+      "If work feels boring today, just remember: somewhere out there, a guy loves you so much he built you a whole website.",
+      "You have survived 100% of your bad days and 100% of extra-spicy panipuri rounds. You've got this."
+    ];
+
+    let lastIndex = -1;
+    const panicBtn = document.getElementById('panicBtn');
+    const reminderBox = document.getElementById('reminderBox');
+
+    function spawnParticles(originX, originY, count = 16) {
+      const symbols = ['❤️', '🧡', '💛', '✨', '🎉', '💫'];
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('span');
+        el.className = 'particle';
+        el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        el.style.left = (originX + (Math.random() - 0.5) * 140) + 'px';
+        el.style.top = (originY + (Math.random() - 0.5) * 30) + 'px';
+        el.style.setProperty('--drift', (Math.random() - 0.5) * 140 + 'px');
+        el.style.setProperty('--rot', (Math.random() - 0.5) * 90 + 'deg');
+        el.style.animationDuration = (1.1 + Math.random() * 0.9) + 's';
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 2200);
+      }
+    }
+
+    panicBtn.addEventListener('click', (e) => {
+      let idx;
+      do {
+        idx = Math.floor(Math.random() * reminders.length);
+      } while (idx === lastIndex && reminders.length > 1);
+      lastIndex = idx;
+
+      reminderBox.style.opacity = '0.4';
+      reminderBox.style.transform = 'scale(0.98)';
+      setTimeout(() => {
+        reminderBox.textContent = reminders[idx];
+        reminderBox.style.opacity = '1';
+        reminderBox.style.transform = 'scale(1)';
+      }, 120);
+
+      const rect = panicBtn.getBoundingClientRect();
+      spawnParticles(rect.left + rect.width / 2, rect.top + 10, 18);
+    });
+
+    // Modal Logic
+    const modalOverlay = document.getElementById('modalOverlay');
+    const modalBody = document.getElementById('modalBody');
+    let breathTimer = null;
+
+    function openModal(type) {
+      clearInterval(breathTimer);
+
+      if (type === 'rejection') {
+        modalBody.innerHTML = `
+          <div class="modal-icon">😤</div>
+          <h3>Dear HR, Their Loss Is Massive</h3>
+          <p>"Thank you for rejecting Jhunu. Please note that you just missed out on the smartest, funniest, most awesome human on the planet. We hope your office chai is always slightly cold."</p>
+          <p style="font-weight:700; color:var(--vermilion);">Sending you the biggest hug right now. On to a better place that actually deserves you!</p>
+        `;
+      } else if (type === 'miss') {
+        modalBody.innerHTML = `
+          <div class="modal-icon">🥺❤️</div>
+          <h3>Whenever You Feel Alone...</h3>
+          <p>Even when I'm not sitting next to you, I'm cheering the loudest for you.</p>
+          <p style="font-weight:700; color:var(--indigo);">Text me a random emoji right now and I'll reply with love (or a terrible joke).</p>
+        `;
+      } else if (type === 'overwhelmed') {
+        modalBody.innerHTML = `
+          <div class="modal-icon">🌿</div>
+          <h3>Pause for 12 Seconds</h3>
+          <p>Nothing on that screen is more important than your peace.</p>
+          <div class="breath-wrap">
+            <div class="breath-circle" id="breathCircle">Inhale...</div>
+          </div>
+          <p style="font-size:0.85rem; color:var(--muted);">Inhale 4s &bull; Hold 4s &bull; Exhale 4s</p>
+        `;
+        startBreathing();
+      } else if (type === 'treat') {
+        modalBody.innerHTML = `
+          <div class="modal-icon">🎟️</div>
+          <h3>Official Gupchup Voucher</h3>
+          <div class="coupon-box">
+            <div class="coupon-title">Unlimited Panipuri &amp; Hugs Coupon</div>
+            <p style="margin-bottom:6px; font-size:0.9rem;">Issued exclusively to: <strong>Jhunu</strong></p>
+            <p style="margin-bottom:0; font-size:0.88rem; color:var(--muted);">
+              Redeemable for 1 extra-spicy plate of panipuri + dry sukha puri at the end + unlimited hugs.
+            </p>
+          </div>
+          <button class="claim-btn" id="claimBtn" onclick="claimCoupon(this)">Claim Coupon</button>
+        `;
+      }
+
+      modalOverlay.classList.add('open');
+    }
+
+    function startBreathing() {
+      const circle = document.getElementById('breathCircle');
+      if (!circle) return;
+      let phase = 0;
+      const runPhase = () => {
+        if (phase === 0) {
+          circle.textContent = 'Inhale...';
+          circle.style.transform = 'scale(1.28)';
+        } else if (phase === 1) {
+          circle.textContent = 'Hold...';
+          circle.style.transform = 'scale(1.28)';
+        } else {
+          circle.textContent = 'Exhale...';
+          circle.style.transform = 'scale(0.95)';
+        }
+        phase = (phase + 1) % 3;
+      };
+      setTimeout(runPhase, 100);
+      breathTimer = setInterval(runPhase, 4000);
+    }
+
+    function claimCoupon(btn) {
+      if (btn.classList.contains('claimed')) return;
+      btn.classList.add('claimed');
+      btn.textContent = 'Coupon Claimed! Send a screenshot to collect.';
+      const rect = btn.getBoundingClientRect();
+      spawnParticles(rect.left + rect.width / 2, rect.top, 24);
+    }
+
+    function closeModal() {
+      clearInterval(breathTimer);
+      modalOverlay.classList.remove('open');
+    }
+
+    function closeOnOverlay(e) {
+      if (e.target === modalOverlay) closeModal();
+    }
+  </script>
+</body>
+</html>
