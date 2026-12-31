@@ -3,21 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Jhunu's Emergency Support Desk</title>
-  <meta name="description" content="A cozy Odisha-inspired interactive support desk made with love for Jhunu." />
+  <title>Jhunu // Safe Space 2030</title>
+  <meta name="description" content="A futuristic, Odisha-inspired interactive support desk made with love for Jhunu." />
   <style>
     :root {
-      --cream: #fff8ee;
-      --card: #ffffff;
-      --vermilion: #c83e2b;
-      --vermilion-dark: #9e2a1c;
-      --turmeric: #e6a117;
-      --turmeric-soft: #fff0c2;
-      --indigo: #1e2d4c;
-      --indigo-soft: #2e436e;
-      --text: #2a211d;
-      --muted: #6b5b53;
-      --border-ikat: #d9b88f;
+      --bg-deep: #0b0e1c;
+      --bg-mid: #131a33;
+      --glass: rgba(255, 255, 255, 0.06);
+      --glass-hover: rgba(255, 255, 255, 0.11);
+      --glass-border: rgba(255, 230, 154, 0.18);
+      --vermilion: #ff543d;
+      --turmeric: #f5b72e;
+      --gold-soft: #ffe69a;
+      --text: #f8f5ef;
+      --muted: #b3bdd8;
+      --mint: #38e59b;
     }
 
     * {
@@ -27,313 +27,467 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    body {
-      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--cream);
-      background-image:
-        radial-gradient(rgba(200, 62, 43, 0.06) 1px, transparent 1px),
-        radial-gradient(rgba(230, 161, 23, 0.08) 1px, transparent 1px);
-      background-size: 28px 28px;
-      background-position: 0 0, 14px 14px;
-      color: var(--text);
-      line-height: 1.5;
-      min-height: 100vh;
-      overflow-x: hidden;
+    html {
+      scroll-behavior: smooth;
     }
 
-    /* Full-screen confetti canvas */
+    body {
+      font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg-deep);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+
+    /* Full-screen Canvas Layers */
     #confettiCanvas {
       position: fixed;
       inset: 0;
       width: 100vw;
       height: 100vh;
       pointer-events: none;
-      z-index: 998;
+      z-index: 999;
     }
 
-    /* Sambalpuri Ikat-inspired border */
-    .ikat-strip {
-      height: 10px;
+    /* Ambient Animated Orbs Background */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+      background: radial-gradient(circle at 20% 20%, #1b1638 0%, #0b0e1c 55%, #070912 100%);
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(90px);
+      opacity: 0.35;
+      animation: driftOrb var(--dur) ease-in-out infinite alternate;
+    }
+
+    .orb-1 {
+      width: 45vw;
+      height: 45vw;
+      max-width: 520px;
+      max-height: 520px;
+      background: var(--vermilion);
+      top: -10%;
+      left: -8%;
+      --dur: 14s;
+    }
+
+    .orb-2 {
+      width: 40vw;
+      height: 40vw;
+      max-width: 480px;
+      max-height: 480px;
+      background: var(--turmeric);
+      bottom: 10%;
+      right: -10%;
+      --dur: 18s;
+      opacity: 0.22;
+    }
+
+    .orb-3 {
+      width: 35vw;
+      height: 35vw;
+      max-width: 420px;
+      max-height: 420px;
+      background: #4f46e5;
+      top: 40%;
+      left: 35%;
+      --dur: 20s;
+      opacity: 0.28;
+    }
+
+    @keyframes driftOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(60px, 40px) scale(1.12); }
+    }
+
+    /* Subtle Sambalpuri Ikat Top Bar */
+    .ikat-rail {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      z-index: 100;
+      background: linear-gradient(90deg, var(--vermilion), var(--turmeric), #4f46e5, var(--vermilion));
+      background-size: 200% 100%;
+      animation: ikatFlow 6s linear infinite;
+    }
+
+    @keyframes ikatFlow {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 200% 50%; }
+    }
+
+    /* Custom Cursor Glow */
+    .cursor-glow {
+      position: fixed;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(245, 183, 46, 0.14), transparent 70%);
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      z-index: 1;
+      transition: opacity 0.2s ease;
+    }
+
+    /* Full-Screen Sections */
+    .section-full {
+      position: relative;
+      z-index: 2;
       width: 100%;
-      background: repeating-linear-gradient(
-        90deg,
-        var(--vermilion) 0px,
-        var(--vermilion) 14px,
-        var(--turmeric) 14px,
-        var(--turmeric) 22px,
-        var(--indigo) 22px,
-        var(--indigo) 36px,
-        var(--cream) 36px,
-        var(--cream) 42px
-      );
-    }
-
-    .container {
-      max-width: 720px;
+      max-width: 1280px;
       margin: 0 auto;
-      padding: 24px 16px 32px;
+      padding: clamp(56px, 8vh, 96px) clamp(20px, 5vw, 56px);
     }
 
-    /* Header */
-    header {
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
       text-align: center;
-      margin-bottom: 26px;
-      padding: 24px 20px;
-      background: var(--card);
-      border: 2px solid var(--border-ikat);
-      border-radius: 20px;
-      box-shadow: 0 10px 25px rgba(30, 45, 76, 0.07);
     }
 
-    .status-badge {
+    /* Glass Badge */
+    .status-pill {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      background: var(--turmeric-soft);
-      color: var(--indigo);
-      font-size: 0.82rem;
-      font-weight: 700;
-      padding: 6px 14px;
+      gap: 10px;
+      padding: 8px 18px;
       border-radius: 999px;
-      border: 1px solid var(--turmeric);
-      margin-bottom: 14px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 230, 154, 0.25);
+      backdrop-filter: blur(12px);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--gold-soft);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
     }
 
     .pulse-dot {
-      width: 8px;
-      height: 8px;
-      background: #16a34a;
+      width: 9px;
+      height: 9px;
       border-radius: 50%;
-      box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.7);
-      animation: pulse-green 1.8s infinite;
+      background: var(--mint);
+      box-shadow: 0 0 0 0 rgba(56, 229, 155, 0.7);
+      animation: pulseMint 1.8s infinite;
     }
 
-    @keyframes pulse-green {
-      0% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.6); }
-      70% { box-shadow: 0 0 0 8px rgba(22, 163, 74, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0); }
+    @keyframes pulseMint {
+      0% { box-shadow: 0 0 0 0 rgba(56, 229, 155, 0.7); }
+      70% { box-shadow: 0 0 0 10px rgba(56, 229, 155, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(56, 229, 155, 0); }
     }
 
-    h1 {
-      font-size: clamp(1.65rem, 5vw, 2.2rem);
-      color: var(--vermilion);
-      letter-spacing: -0.02em;
-      margin-bottom: 8px;
+    .hero h1 {
+      font-size: clamp(2.4rem, 7vw, 5.2rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.04;
+      background: linear-gradient(120deg, #ffffff 10%, var(--gold-soft) 50%, var(--vermilion) 95%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 18px;
+      max-width: 900px;
     }
 
-    .subtitle {
+    .hero-sub {
+      font-size: clamp(1rem, 2.2vw, 1.25rem);
       color: var(--muted);
-      font-size: 0.98rem;
-      max-width: 480px;
-      margin: 0 auto;
+      max-width: 600px;
+      margin-bottom: 36px;
     }
 
-    /* Section Cards */
-    .card {
-      background: var(--card);
-      border: 2px solid var(--border-ikat);
-      border-radius: 20px;
-      padding: 22px 20px;
-      margin-bottom: 22px;
-      box-shadow: 0 8px 20px rgba(30, 45, 76, 0.06);
-    }
-
-    .section-title {
-      font-size: 1.15rem;
-      color: var(--indigo);
-      font-weight: 700;
-      margin-bottom: 6px;
+    .hero-actions {
       display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      justify-content: center;
       align-items: center;
-      gap: 8px;
+      position: relative;
+      min-height: 64px;
     }
 
-    .section-desc {
-      font-size: 0.9rem;
+    .btn-primary {
+      background: linear-gradient(135deg, var(--vermilion), var(--turmeric));
+      color: #140f0c;
+      border: none;
+      border-radius: 999px;
+      padding: 16px 32px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 12px 32px rgba(255, 84, 61, 0.35);
+      transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 18px 40px rgba(255, 84, 61, 0.5);
+    }
+
+    /* Runaway Button */
+    .btn-runaway {
+      background: rgba(255, 255, 255, 0.08);
       color: var(--muted);
-      margin-bottom: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      padding: 14px 26px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      transition: transform 0.18s cubic-bezier(0.2, 1.4, 0.3, 1), background 0.2s ease;
+      position: relative;
+      z-index: 20;
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: rgba(255, 230, 154, 0.55);
+      font-size: 0.82rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      animation: bounceY 2s infinite;
+    }
+
+    @keyframes bounceY {
+      0%, 100% { transform: translate(-50%, 0); }
+      50% { transform: translate(-50%, 8px); }
+    }
+
+    /* 3D Tilt Glass Card Base */
+    .tilt-card {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: 26px;
+      padding: clamp(24px, 4vw, 38px);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      transform-style: preserve-3d;
+      transition: transform 0.15s ease-out, border-color 0.25s ease, background 0.25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .tilt-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(400px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 230, 154, 0.12), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
+    }
+
+    .tilt-card:hover {
+      border-color: rgba(255, 230, 154, 0.45);
+      background: var(--glass-hover);
+    }
+
+    .tilt-card:hover::after {
+      opacity: 1;
+    }
+
+    .section-eyebrow {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--turmeric);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .section-h2 {
+      font-size: clamp(1.7rem, 4vw, 2.6rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 10px;
+    }
+
+    .section-p {
+      color: var(--muted);
+      font-size: 1rem;
+      margin-bottom: 26px;
+      max-width: 640px;
+    }
+
+    /* Bento Grid Layout */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 22px;
+    }
+
+    .col-7 { grid-column: span 7; }
+    .col-5 { grid-column: span 5; }
+    .col-6 { grid-column: span 6; }
+    .col-12 { grid-column: span 12; }
+
+    @media (max-width: 860px) {
+      .col-7, .col-5, .col-6 { grid-column: span 12; }
     }
 
     /* Mood Slider */
-    .slider-wrap {
-      margin: 16px 0 12px;
-    }
-
     input[type="range"] {
       -webkit-appearance: none;
       width: 100%;
       height: 12px;
       border-radius: 999px;
-      background: linear-gradient(90deg, #22c55e, var(--turmeric), var(--vermilion));
+      background: linear-gradient(90deg, var(--mint), var(--turmeric), var(--vermilion));
       outline: none;
       cursor: pointer;
+      margin: 14px 0;
     }
 
     input[type="range"]::-webkit-slider-thumb {
       -webkit-appearance: none;
-      appearance: none;
-      width: 28px;
-      height: 28px;
+      width: 30px;
+      height: 30px;
       border-radius: 50%;
-      background: var(--card);
-      border: 3px solid var(--indigo);
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+      background: #fff;
+      border: 4px solid var(--bg-deep);
+      box-shadow: 0 0 0 3px var(--turmeric), 0 6px 18px rgba(0, 0, 0, 0.4);
       cursor: grab;
       transition: transform 0.15s ease;
     }
 
     input[type="range"]::-webkit-slider-thumb:active {
-      transform: scale(1.15);
-      cursor: grabbing;
+      transform: scale(1.18);
     }
 
     .slider-labels {
       display: flex;
       justify-content: space-between;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       color: var(--muted);
-      margin-top: 8px;
       font-weight: 600;
+      margin-bottom: 18px;
     }
 
     .mood-output {
-      margin-top: 16px;
-      background: #fff9f0;
-      border: 1.5px dashed var(--vermilion);
-      border-radius: 14px;
-      padding: 16px;
+      background: rgba(11, 14, 28, 0.6);
+      border: 1px solid rgba(255, 230, 154, 0.25);
+      border-radius: 18px;
+      padding: 18px 20px;
     }
 
     .mood-stage {
+      font-size: 1.15rem;
       font-weight: 800;
-      font-size: 1.05rem;
-      color: var(--vermilion);
-      margin-bottom: 4px;
+      color: var(--gold-soft);
+      margin-bottom: 6px;
     }
 
     .mood-msg {
-      color: var(--text);
-      font-size: 0.95rem;
+      color: #e5e9f5;
+      font-size: 0.96rem;
     }
 
-    /* Emergency Laugh Button */
-    .panic-center {
-      text-align: center;
-    }
-
-    .panic-btn {
-      background: linear-gradient(135deg, var(--vermilion), #e05a3a);
-      color: #fff;
-      border: none;
-      border-radius: 999px;
-      padding: 16px 28px;
-      font-size: 1.05rem;
-      font-weight: 800;
-      cursor: pointer;
-      box-shadow: 0 8px 0 var(--vermilion-dark), 0 14px 24px rgba(200, 62, 43, 0.3);
-      transition: transform 0.1s ease, box-shadow 0.1s ease;
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      max-width: 100%;
-    }
-
-    .panic-btn:hover {
-      filter: brightness(1.05);
-    }
-
-    .panic-btn:active {
-      transform: translateY(5px);
-      box-shadow: 0 3px 0 var(--vermilion-dark), 0 6px 12px rgba(200, 62, 43, 0.25);
-    }
-
+    /* Panic Reminder Box */
     .reminder-box {
       margin-top: 20px;
-      min-height: 78px;
+      min-height: 92px;
       display: flex;
       align-items: center;
       justify-content: center;
-      background: var(--indigo);
-      color: #fff;
-      border-radius: 14px;
-      padding: 16px 18px;
-      font-size: 0.98rem;
-      font-weight: 500;
+      background: rgba(11, 14, 28, 0.65);
+      border: 1px dashed rgba(255, 84, 61, 0.55);
+      border-radius: 18px;
+      padding: 18px 20px;
+      font-size: 1rem;
       text-align: center;
-      box-shadow: inset 0 0 0 2px rgba(230, 161, 23, 0.5);
+      color: var(--text);
       transition: opacity 0.2s ease, transform 0.2s ease;
     }
 
-    /* Open When Grid */
-    .envelopes-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-    }
-
-    @media (max-width: 520px) {
-      .envelopes-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .envelope-card {
-      background: #fffdf9;
-      border: 2px solid var(--border-ikat);
-      border-radius: 16px;
-      padding: 18px 14px;
-      text-align: center;
+    /* Open When Cards */
+    .env-card {
       cursor: pointer;
-      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .envelope-card::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 5px;
-      background: linear-gradient(90deg, var(--vermilion), var(--turmeric), var(--indigo));
-    }
-
-    .envelope-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--vermilion);
-      box-shadow: 0 10px 18px rgba(200, 62, 43, 0.12);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 180px;
     }
 
     .env-icon {
-      font-size: 1.9rem;
-      margin-bottom: 8px;
-      display: block;
+      font-size: 2.3rem;
+      margin-bottom: 12px;
     }
 
     .env-title {
-      font-size: 0.95rem;
+      font-size: 1.15rem;
       font-weight: 700;
-      color: var(--indigo);
+      margin-bottom: 6px;
     }
 
-    .env-hint {
-      font-size: 0.78rem;
-      color: var(--vermilion);
-      margin-top: 6px;
-      font-weight: 600;
+    .env-sub {
+      font-size: 0.88rem;
+      color: var(--muted);
     }
 
-    /* Stargazing Night Section */
-    .night-section {
+    .env-cta {
+      margin-top: 16px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--turmeric);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    /* Playful Dodge Card */
+    .dodge-zone {
       position: relative;
-      background: linear-gradient(180deg, #0b1026 0%, #16214a 55%, #233063 100%);
-      color: #f8f4e8;
-      padding: 64px 20px 72px;
+      min-height: 180px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
       text-align: center;
       overflow: hidden;
+    }
+
+    .dodge-card-inner {
+      transition: transform 0.22s cubic-bezier(0.2, 1.5, 0.3, 1);
+      padding: 18px 22px;
+      border-radius: 18px;
+      background: rgba(255, 84, 61, 0.14);
+      border: 1px solid rgba(255, 84, 61, 0.4);
+      max-width: 300px;
+    }
+
+    /* Full-Screen Night Sky Finale */
+    .night-finale {
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 64px 20px;
+      background: linear-gradient(180deg, rgba(11, 14, 28, 0.9) 0%, #060916 40%, #0d1633 100%);
+      border-top: 1px solid rgba(255, 230, 154, 0.18);
+      overflow: hidden;
       cursor: pointer;
-      border-top: 3px solid var(--turmeric);
     }
 
     .stars-layer {
@@ -350,13 +504,13 @@
     }
 
     @keyframes twinkle {
-      0%, 100% { opacity: 0.25; transform: scale(0.8); }
-      50% { opacity: 1; transform: scale(1.2); }
+      0%, 100% { opacity: 0.2; transform: scale(0.8); }
+      50% { opacity: 1; transform: scale(1.3); }
     }
 
     .shooting-star {
       position: absolute;
-      width: 110px;
+      width: 130px;
       height: 2px;
       background: linear-gradient(90deg, #fff, rgba(255, 255, 255, 0));
       border-radius: 999px;
@@ -367,84 +521,90 @@
 
     @keyframes shoot {
       0% { transform: translate(0, 0) rotate(-32deg); opacity: 1; }
-      100% { transform: translate(-260px, 170px) rotate(-32deg); opacity: 0; }
+      100% { transform: translate(-320px, 210px) rotate(-32deg); opacity: 0; }
     }
 
     .moon {
-      width: 64px;
-      height: 64px;
+      width: 88px;
+      height: 88px;
       border-radius: 50%;
-      background: radial-gradient(circle at 32% 32%, #fff8dc, #f4d378);
-      box-shadow: 0 0 32px rgba(244, 211, 120, 0.55), 0 0 70px rgba(244, 211, 120, 0.25);
-      margin: 0 auto 22px;
+      background: radial-gradient(circle at 32% 32%, #fffbe6, #f4d378);
+      box-shadow: 0 0 48px rgba(244, 211, 120, 0.6), 0 0 110px rgba(244, 211, 120, 0.25);
+      margin-bottom: 28px;
       position: relative;
       z-index: 2;
+      animation: floatMoon 6s ease-in-out infinite;
     }
 
-    .night-content {
+    @keyframes floatMoon {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .night-inner {
       position: relative;
       z-index: 2;
-      max-width: 560px;
-      margin: 0 auto;
+      max-width: 640px;
     }
 
-    .night-content h2 {
-      font-size: clamp(1.35rem, 4.5vw, 1.8rem);
-      color: #ffe69a;
-      margin-bottom: 12px;
-      letter-spacing: -0.01em;
+    .night-inner h2 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      color: var(--gold-soft);
+      letter-spacing: -0.03em;
+      margin-bottom: 14px;
     }
 
-    .night-content p {
-      font-size: 0.98rem;
-      color: #dbe3ff;
-      margin-bottom: 18px;
+    .night-inner p {
+      font-size: 1.08rem;
+      color: #c8d3f0;
+      margin-bottom: 28px;
     }
 
     .wish-btn {
-      background: rgba(255, 230, 154, 0.14);
-      color: #ffe69a;
-      border: 1.5px solid #ffe69a;
+      background: rgba(255, 230, 154, 0.12);
+      color: var(--gold-soft);
+      border: 1.5px solid var(--gold-soft);
       border-radius: 999px;
-      padding: 10px 22px;
-      font-size: 0.92rem;
+      padding: 14px 28px;
+      font-size: 1rem;
       font-weight: 700;
       cursor: pointer;
-      transition: background 0.2s ease, transform 0.15s ease;
+      backdrop-filter: blur(10px);
+      transition: transform 0.2s ease, background 0.2s ease;
     }
 
     .wish-btn:hover {
-      background: rgba(255, 230, 154, 0.26);
-      transform: translateY(-2px);
+      background: rgba(255, 230, 154, 0.24);
+      transform: translateY(-3px);
     }
 
     .wish-toast {
-      margin-top: 16px;
-      min-height: 24px;
-      font-size: 0.92rem;
-      color: #ffdf80;
+      margin-top: 20px;
+      min-height: 28px;
+      font-size: 1rem;
+      color: var(--gold-soft);
       font-weight: 600;
     }
 
-    .night-footer {
+    .footer-sign {
       position: relative;
       z-index: 2;
-      margin-top: 34px;
-      font-size: 0.84rem;
-      color: rgba(219, 227, 255, 0.72);
+      margin-top: 48px;
+      font-size: 0.85rem;
+      color: rgba(200, 211, 240, 0.55);
     }
 
     /* Modal */
     .modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(30, 45, 76, 0.65);
-      backdrop-filter: blur(4px);
+      background: rgba(6, 9, 22, 0.78);
+      backdrop-filter: blur(10px);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 16px;
-      z-index: 100;
+      padding: 20px;
+      z-index: 200;
     }
 
     .modal-overlay.open {
@@ -452,250 +612,291 @@
       animation: fadeIn 0.2s ease;
     }
 
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
     .modal {
-      background: var(--cream);
-      border: 3px solid var(--vermilion);
-      border-radius: 22px;
-      max-width: 440px;
+      background: #141b36;
+      border: 1.5px solid rgba(255, 230, 154, 0.4);
+      border-radius: 26px;
+      max-width: 460px;
       width: 100%;
-      padding: 26px 22px;
+      padding: 32px 26px;
       text-align: center;
       position: relative;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
       animation: popUp 0.25s cubic-bezier(0.2, 0.9, 0.3, 1.2);
     }
 
     @keyframes popUp {
-      from { transform: scale(0.85); opacity: 0; }
-      to { transform: scale(1); opacity: 1; }
+      from { transform: scale(0.86) translateY(12px); opacity: 0; }
+      to { transform: scale(1) translateY(0); opacity: 1; }
     }
 
     .close-btn {
       position: absolute;
-      top: 12px;
-      right: 14px;
+      top: 14px;
+      right: 18px;
       background: none;
       border: none;
-      font-size: 1.5rem;
+      font-size: 1.7rem;
       color: var(--muted);
       cursor: pointer;
-      line-height: 1;
     }
 
-    .modal-icon {
-      font-size: 2.5rem;
-      margin-bottom: 10px;
-    }
-
-    .modal h3 {
-      color: var(--indigo);
-      font-size: 1.25rem;
-      margin-bottom: 10px;
-    }
-
-    .modal p {
-      color: var(--text);
-      font-size: 0.96rem;
-      margin-bottom: 14px;
-    }
-
-    /* Breathing Circle */
-    .breath-wrap {
-      margin: 18px auto 14px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-    }
+    .modal-icon { font-size: 2.8rem; margin-bottom: 12px; }
+    .modal h3 { color: var(--gold-soft); font-size: 1.35rem; margin-bottom: 10px; }
+    .modal p { color: #dce2f5; font-size: 0.98rem; margin-bottom: 16px; }
 
     .breath-circle {
-      width: 110px;
-      height: 110px;
+      width: 120px;
+      height: 120px;
+      margin: 18px auto;
       border-radius: 50%;
       background: radial-gradient(circle, var(--turmeric), var(--vermilion));
       display: flex;
       align-items: center;
       justify-content: center;
-      color: #fff;
       font-weight: 800;
-      font-size: 0.95rem;
-      box-shadow: 0 0 0 10px rgba(230, 161, 23, 0.2);
+      color: #fff;
+      box-shadow: 0 0 40px rgba(255, 84, 61, 0.45);
       transition: transform 4s ease-in-out;
     }
 
-    /* Coupon Box */
     .coupon-box {
-      background: #fff;
-      border: 2px dashed var(--turmeric);
-      border-radius: 14px;
-      padding: 16px;
-      margin: 14px 0;
-    }
-
-    .coupon-title {
-      font-weight: 800;
-      color: var(--vermilion);
-      font-size: 1.05rem;
-      margin-bottom: 6px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1.5px dashed var(--turmeric);
+      border-radius: 16px;
+      padding: 18px;
+      margin: 14px 0 20px;
     }
 
     .claim-btn {
-      background: var(--indigo);
-      color: #fff;
+      background: linear-gradient(135deg, var(--turmeric), var(--vermilion));
+      color: #140f0c;
       border: none;
       border-radius: 999px;
-      padding: 11px 22px;
-      font-size: 0.95rem;
-      font-weight: 700;
+      padding: 12px 26px;
+      font-size: 0.96rem;
+      font-weight: 800;
       cursor: pointer;
-      transition: transform 0.15s ease, background 0.2s ease;
-    }
-
-    .claim-btn:hover {
-      background: var(--indigo-soft);
     }
 
     .claim-btn.claimed {
-      background: #16a34a;
+      background: var(--mint);
+      color: #062819;
       cursor: default;
-    }
-
-    /* Floating Heart Particles */
-    .particle {
-      position: fixed;
-      pointer-events: none;
-      z-index: 999;
-      font-size: 1.35rem;
-      animation: floatUp linear forwards;
-    }
-
-    @keyframes floatUp {
-      0% { transform: translateY(0) scale(0.8) rotate(0deg); opacity: 1; }
-      100% { transform: translateY(-200px) translateX(var(--drift)) scale(1.2) rotate(var(--rot)); opacity: 0; }
     }
   </style>
 </head>
 <body>
   <canvas id="confettiCanvas"></canvas>
-  <div class="ikat-strip"></div>
+  <div class="ikat-rail"></div>
+  <div class="cursor-glow" id="cursorGlow"></div>
 
-  <div class="container">
-    <!-- Header -->
-    <header>
-      <div class="status-badge">
-        <span class="pulse-dot"></span>
-        Status: Always in Jhunu's corner
-      </div>
-      <h1>Welcome to Jhunu's Safe Space</h1>
-      <p class="subtitle">
-        Officially sponsored by your favorite human &amp; unlimited future panipuri dates.
-      </p>
-    </header>
+  <div class="ambient-bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
 
-    <!-- Mood Slider Section -->
-    <section class="card">
-      <div class="section-title">How is the job hunt feeling today, Jhunu?</div>
-      <div class="section-desc">Drag the slider to report your current stress level to HQ.</div>
+  <!-- Full-Screen Hero -->
+  <section class="section-full hero">
+    <div class="status-pill">
+      <span class="pulse-dot"></span>
+      Online 24/7 &bull; Always in Jhunu's Corner
+    </div>
+    <h1>Welcome to Jhunu's Safe Space.</h1>
+    <p class="hero-sub">
+      An interactive Odisha-inspired emergency desk built exclusively for the smartest job hunter in the galaxy—sponsored by unlimited future panipuri dates.
+    </p>
+    <div class="hero-actions">
+      <button class="btn-primary" id="heroCelebrate">Launch Confetti &amp; Love &#10084;&#65039;</button>
+      <button class="btn-runaway" id="runawayBtn" type="button">Close this page &amp; be sad</button>
+    </div>
+    <div class="scroll-hint">Scroll to explore &#8595;</div>
+  </section>
 
-      <div class="slider-wrap">
-        <input type="range" id="moodSlider" min="0" max="100" value="20" aria-label="Job hunt mood slider" />
+  <!-- Main Bento Dashboard -->
+  <main class="section-full">
+    <div class="section-eyebrow">Command Center // Odisha Edition</div>
+    <h2 class="section-h2">How is the universe treating you today?</h2>
+    <p class="section-p">Tilt the cards, drag the slider, press the emergency button—and watch out, some things here don't like letting you click negative thoughts.</p>
+
+    <div class="bento-grid">
+      <!-- Mood Slider -->
+      <div class="tilt-card col-7">
+        <div class="section-eyebrow">Live Diagnostics</div>
+        <h3 style="font-size:1.35rem; margin-bottom:8px;">Job Hunt Mood Slider</h3>
+        <input type="range" id="moodSlider" min="0" max="100" value="18" aria-label="Job hunt mood slider" />
         <div class="slider-labels">
           <span>CEO Energy</span>
           <span>Chai Mode</span>
           <span>Puri Beach</span>
         </div>
-      </div>
-
-      <div class="mood-output" id="moodOutput">
-        <div class="mood-stage" id="moodStage">CEO Energy (Even HR is scared)</div>
-        <div class="mood-msg" id="moodMsg">
-          That's my girl! Walk into that interview like you already own the building—and save me a good spot in the parking lot.
+        <div class="mood-output">
+          <div class="mood-stage" id="moodStage">CEO Energy (Even HR is scared)</div>
+          <div class="mood-msg" id="moodMsg">
+            That's my girl! Walk into that interview like you already own the building—and save me a good spot in the parking lot.
+          </div>
         </div>
       </div>
-    </section>
 
-    <!-- Panic / Laugh Button Section -->
-    <section class="card panic-center">
-      <div class="section-title" style="justify-content: center;">Panipuri &amp; Instant Laugh Emergency</div>
-      <div class="section-desc">Press whenever work feels lonely, boring, or HR gets annoying.</div>
-
-      <button class="panic-btn" id="panicBtn" type="button">
-        <span>Click for Instant Love</span>
-        <span>&#10084;&#65039;</span>
-      </button>
-
-      <div class="reminder-box" id="reminderBox">
-        Tap the button above for your official reminder from HQ.
+      <!-- Emergency Button -->
+      <div class="tilt-card col-5" style="display:flex; flex-direction:column; justify-content:space-between;">
+        <div>
+          <div class="section-eyebrow">Instant Serotonin</div>
+          <h3 style="font-size:1.35rem; margin-bottom:10px;">Panipuri &amp; Laugh Button</h3>
+          <p style="color:var(--muted); font-size:0.92rem; margin-bottom:18px;">Hit this whenever work feels lonely or HR tests your patience.</p>
+          <button class="btn-primary" id="panicBtn" style="width:100%;">Give Me a Reason to Smile &#10024;</button>
+        </div>
+        <div class="reminder-box" id="reminderBox">
+          Tap the button above for your official HQ transmission.
+        </div>
       </div>
-    </section>
 
-    <!-- Open When Cards -->
-    <section class="card">
-      <div class="section-title">Open When... Postcards</div>
-      <div class="section-desc">Tap any card when you need a quick escape or a virtual hug.</div>
-
-      <div class="envelopes-grid">
-        <div class="envelope-card" onclick="openModal('rejection')">
-          <span class="env-icon">&#128236;</span>
+      <!-- 4 Open When Cards -->
+      <div class="tilt-card env-card col-6" onclick="openModal('rejection')">
+        <div>
+          <div class="env-icon">&#128236;</div>
           <div class="env-title">Open when you get a rejection email</div>
-          <div class="env-hint">Tap to open</div>
+          <div class="env-sub">A certified gentle roast of HR so you remember your worth.</div>
         </div>
+        <div class="env-cta">Open Postcard &rarr;</div>
+      </div>
 
-        <div class="envelope-card" onclick="openModal('miss')">
-          <span class="env-icon">&#128140;</span>
+      <div class="tilt-card env-card col-6" onclick="openModal('miss')">
+        <div>
+          <div class="env-icon">&#128140;</div>
           <div class="env-title">Open when you're alone &amp; miss me</div>
-          <div class="env-hint">Tap to open</div>
+          <div class="env-sub">A reminder that even across any distance, I'm cheering loudest.</div>
         </div>
+        <div class="env-cta">Open Postcard &rarr;</div>
+      </div>
 
-        <div class="envelope-card" onclick="openModal('overwhelmed')">
-          <span class="env-icon">&#129495;</span>
+      <div class="tilt-card env-card col-6" onclick="openModal('overwhelmed')">
+        <div>
+          <div class="env-icon">&#129495;</div>
           <div class="env-title">Open when you feel overwhelmed</div>
-          <div class="env-hint">Tap to breathe</div>
+          <div class="env-sub">A calm 12-second guided breathing orb right inside the modal.</div>
         </div>
+        <div class="env-cta">Start Breathing &rarr;</div>
+      </div>
 
-        <div class="envelope-card" onclick="openModal('treat')">
-          <span class="env-icon">&#127915;</span>
+      <div class="tilt-card env-card col-6" onclick="openModal('treat')">
+        <div>
+          <div class="env-icon">&#127915;</div>
           <div class="env-title">Open when you need a treat</div>
-          <div class="env-hint">Tap for coupon</div>
+          <div class="env-sub">Claimable Gupchup &amp; extra sukha puri voucher issued to Jhunu.</div>
+        </div>
+        <div class="env-cta">Claim Voucher &rarr;</div>
+      </div>
+
+      <!-- Cursor-Dodging Funny Card -->
+      <div class="tilt-card col-12 dodge-zone" id="dodgeZone">
+        <div class="section-eyebrow" style="margin-bottom:14px;">Interactive Security Feature</div>
+        <div class="dodge-card-inner" id="dodgeCard">
+          <div style="font-size:1.4rem; margin-bottom:6px;">&#128683;</div>
+          <div style="font-weight:700; margin-bottom:4px;">Hover here to doubt yourself</div>
+          <div style="font-size:0.86rem; color:var(--gold-soft);" id="dodgeText">Try touching this card if you think you're not amazing.</div>
         </div>
       </div>
-    </section>
-  </div>
+    </div>
+  </main>
 
-  <!-- Stargazing Night Section -->
-  <section class="night-section" id="nightSky">
+  <!-- Full-Screen Stargazing Night Finale -->
+  <section class="night-finale" id="nightSky">
     <div class="stars-layer" id="starsLayer"></div>
     <div class="moon"></div>
-    <div class="night-content">
+    <div class="night-inner">
       <h2>Under the Same Night Sky</h2>
       <p>
-        Whenever you're working late or staring at your screen feeling alone, look up—I'm looking at the same moon, rooting for you harder than anyone.
+        Whenever you're working late or staring at your screen feeling alone, tap anywhere in this sky. I'm looking at the same moon, rooting for you harder than anyone.
       </p>
       <button class="wish-btn" id="wishBtn" type="button">
         Make a Wish on a Shooting Star &#10024;
       </button>
       <div class="wish-toast" id="wishToast"></div>
-      <div class="night-footer">
-        Made with too much love (and extra teekha pani) just for Jhunu.
+      <div class="footer-sign">
+        Built with too much love (and extra teekha pani) just for Jhunu.
       </div>
     </div>
   </section>
 
   <!-- Modal -->
   <div class="modal-overlay" id="modalOverlay" onclick="closeOnOverlay(event)">
-    <div class="modal" id="modalContent">
+    <div class="modal">
       <button class="close-btn" onclick="closeModal()" aria-label="Close">&times;</button>
       <div id="modalBody"></div>
     </div>
   </div>
 
   <script>
-    // ---------- Confetti Engine (Canvas, Zero Dependencies) ----------
+    // ---------- Custom Cursor Glow ----------
+    const cursorGlow = document.getElementById('cursorGlow');
+    window.addEventListener('mousemove', (e) => {
+      cursorGlow.style.left = e.clientX + 'px';
+      cursorGlow.style.top = e.clientY + 'px';
+    });
+
+    // ---------- 3D Tilt Cards ----------
+    document.querySelectorAll('.tilt-card').forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        const rotateX = ((y - centerY) / centerY) * -6;
+        const rotateY = ((x - centerX) / centerX) * 6;
+        card.style.setProperty('--mx', `${x}px`);
+        card.style.setProperty('--my', `${y}px`);
+        card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.01)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) scale(1)';
+      });
+    });
+
+    // ---------- Runaway Hero Button ----------
+    const runawayBtn = document.getElementById('runawayBtn');
+    const runawayLabels = [
+      "Nope! Nice try",
+      "Not allowed!",
+      "Go eat panipuri instead",
+      "You're stuck with love",
+      "Error 404: Sadness blocked"
+    ];
+    let rCount = 0;
+
+    function dodgeButton() {
+      const x = (Math.random() - 0.5) * 240;
+      const y = (Math.random() - 0.5) * 140;
+      runawayBtn.style.transform = `translate(${x}px, ${y}px)`;
+      runawayBtn.textContent = runawayLabels[rCount % runawayLabels.length];
+      rCount++;
+    }
+    runawayBtn.addEventListener('mouseenter', dodgeButton);
+    runawayBtn.addEventListener('click', dodgeButton);
+
+    // ---------- Dodge Self-Doubt Card ----------
+    const dodgeCard = document.getElementById('dodgeCard');
+    const dodgeText = document.getElementById('dodgeText');
+    const dodgeMsgs = [
+      "Haha, can't catch self-doubt!",
+      "Blocked by Jhunu's boyfriend!",
+      "You're too awesome for this card!",
+      "Keep smiling, CEO!"
+    ];
+    let dCount = 0;
+    dodgeCard.addEventListener('mouseenter', () => {
+      const x = (Math.random() - 0.5) * 320;
+      const y = (Math.random() - 0.5) * 60;
+      dodgeCard.style.transform = `translate(${x}px, ${y}px)`;
+      dodgeText.textContent = dodgeMsgs[dCount % dodgeMsgs.length];
+      dCount++;
+    });
+
+    // ---------- Full-Screen Confetti Engine ----------
     const canvas = document.getElementById('confettiCanvas');
     const ctx = canvas.getContext('2d');
     let confettiPieces = [];
@@ -708,21 +909,21 @@
     window.addEventListener('resize', resizeCanvas);
     resizeCanvas();
 
-    function launchConfetti(originX, originY, count = 80) {
-      const colors = ['#c83e2b', '#e6a117', '#ffe69a', '#1e2d4c', '#ff6b6b', '#4ade80', '#ffffff'];
+    function launchConfetti(originX, originY, count = 90) {
+      const colors = ['#ff543d', '#f5b72e', '#ffe69a', '#38e59b', '#818cf8', '#ffffff'];
       for (let i = 0; i < count; i++) {
         const angle = Math.random() * Math.PI * 2;
-        const speed = 3 + Math.random() * 8;
+        const speed = 4 + Math.random() * 10;
         confettiPieces.push({
           x: originX,
           y: originY,
           vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed - 4,
-          size: 5 + Math.random() * 6,
+          vy: Math.sin(angle) * speed - 5,
+          size: 5 + Math.random() * 7,
           color: colors[Math.floor(Math.random() * colors.length)],
           rot: Math.random() * 360,
-          vRot: (Math.random() - 0.5) * 14,
-          gravity: 0.18 + Math.random() * 0.1,
+          vRot: (Math.random() - 0.5) * 16,
+          gravity: 0.2 + Math.random() * 0.1,
           life: 1,
           decay: 0.008 + Math.random() * 0.008
         });
@@ -756,49 +957,20 @@
       }
     }
 
-    // ---------- Floating Hearts ----------
-    function spawnParticles(originX, originY, count = 14) {
-      const symbols = ['❤️', '🧡', '💛', '✨'];
-      for (let i = 0; i < count; i++) {
-        const el = document.createElement('span');
-        el.className = 'particle';
-        el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
-        el.style.left = (originX + (Math.random() - 0.5) * 130) + 'px';
-        el.style.top = (originY + (Math.random() - 0.5) * 20) + 'px';
-        el.style.setProperty('--drift', (Math.random() - 0.5) * 120 + 'px');
-        el.style.setProperty('--rot', (Math.random() - 0.5) * 80 + 'deg');
-        el.style.animationDuration = (1.1 + Math.random() * 0.8) + 's';
-        document.body.appendChild(el);
-        setTimeout(() => el.remove(), 2100);
-      }
-    }
+    document.getElementById('heroCelebrate').addEventListener('click', (e) => {
+      const r = e.target.getBoundingClientRect();
+      launchConfetti(r.left + r.width / 2, r.top + r.height / 2, 120);
+    });
 
-    // ---------- Mood Slider Logic ----------
+    // ---------- Mood Slider ----------
     const moodSlider = document.getElementById('moodSlider');
     const moodStage = document.getElementById('moodStage');
     const moodMsg = document.getElementById('moodMsg');
-
     const moodStages = [
-      {
-        max: 25,
-        stage: "CEO Energy (Even HR is scared)",
-        msg: "That's my girl! Walk into that interview like you already own the building—and save me a good spot in the parking lot."
-      },
-      {
-        max: 50,
-        stage: "Running on Chai & Hope",
-        msg: "Take a breath, sip some chai, maybe grab an Aloo Chop. You're doing way better than you think."
-      },
-      {
-        max: 75,
-        stage: "HR is Testing My Patience",
-        msg: "If one more recruiter asks 'Where do you see yourself in 5 years?' just say: 'At a panipuri stall with my boyfriend, minding my business.'"
-      },
-      {
-        max: 100,
-        stage: "Escaping to Puri Beach to live as a crab",
-        msg: "Abort mission! Shut the laptop for 10 minutes. I officially certify that today's job postings don't deserve your brain cells."
-      }
+      { max: 25, stage: "CEO Energy (Even HR is scared)", msg: "That's my girl! Walk into that interview like you already own the building—and save me a good spot in the parking lot." },
+      { max: 50, stage: "Running on Chai & Hope", msg: "Take a breath, sip some chai, maybe grab an Aloo Chop. You're doing way better than you think." },
+      { max: 75, stage: "HR is Testing My Patience", msg: "If one more recruiter asks 'Where do you see yourself in 5 years?' just say: 'At a panipuri stall with my boyfriend, minding my business.'" },
+      { max: 100, stage: "Escaping to Puri Beach to live as a crab", msg: "Abort mission! Shut the laptop for 10 minutes. I officially certify that today's job postings don't deserve your brain cells." }
     ];
 
     moodSlider.addEventListener('input', (e) => {
@@ -808,7 +980,7 @@
       moodMsg.textContent = match.msg;
     });
 
-    // ---------- Panic Button ----------
+    // ---------- Panic / Laugh Button ----------
     const reminders = [
       "Rejection emails are just HR accidentally hitting the wrong button because they were intimidated by your resume.",
       "Job hunt rule #1: You are allowed to cry only if the panipuri bhaiya runs out of teekha pani.",
@@ -816,64 +988,54 @@
       "Why did the resume break up with the job portal? Too many 'we will get back to you' lies and zero commitment.",
       "I'd compare you to a plate of gupchup, because you're spicy, sweet, unforgettable, and I always want more.",
       "Fun fact: My favorite notification isn't a job offer—it's your text.",
-      "If work feels boring today, just remember: somewhere out there, a guy loves you so much he built you a whole website.",
       "You have survived 100% of your bad days and 100% of extra-spicy panipuri rounds. You've got this."
     ];
-
-    let lastIndex = -1;
+    let lastIdx = -1;
     const panicBtn = document.getElementById('panicBtn');
     const reminderBox = document.getElementById('reminderBox');
 
     panicBtn.addEventListener('click', () => {
       let idx;
-      do {
-        idx = Math.floor(Math.random() * reminders.length);
-      } while (idx === lastIndex && reminders.length > 1);
-      lastIndex = idx;
-
-      reminderBox.style.opacity = '0.4';
-      reminderBox.style.transform = 'scale(0.98)';
+      do { idx = Math.floor(Math.random() * reminders.length); } while (idx === lastIdx);
+      lastIdx = idx;
+      reminderBox.style.opacity = '0.35';
+      reminderBox.style.transform = 'scale(0.97)';
       setTimeout(() => {
         reminderBox.textContent = reminders[idx];
         reminderBox.style.opacity = '1';
         reminderBox.style.transform = 'scale(1)';
       }, 120);
-
-      const rect = panicBtn.getBoundingClientRect();
-      launchConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2, 70);
-      spawnParticles(rect.left + rect.width / 2, rect.top + 10, 12);
+      const r = panicBtn.getBoundingClientRect();
+      launchConfetti(r.left + r.width / 2, r.top + r.height / 2, 85);
     });
 
-    // ---------- Modal Logic ----------
+    // ---------- Modals ----------
     const modalOverlay = document.getElementById('modalOverlay');
     const modalBody = document.getElementById('modalBody');
     let breathTimer = null;
 
     function openModal(type) {
       clearInterval(breathTimer);
-
       if (type === 'rejection') {
         modalBody.innerHTML = `
           <div class="modal-icon">😤</div>
           <h3>Dear HR, Their Loss Is Massive</h3>
           <p>"Thank you for rejecting Jhunu. Please note that you just missed out on the smartest, funniest, most awesome human on the planet. We hope your office chai is always slightly cold."</p>
-          <p style="font-weight:700; color:var(--vermilion);">Sending you the biggest hug right now. On to a better place that actually deserves you!</p>
+          <p style="font-weight:700; color:var(--gold-soft);">Sending you the biggest hug right now. On to a place that actually deserves you!</p>
         `;
       } else if (type === 'miss') {
         modalBody.innerHTML = `
           <div class="modal-icon">🥺❤️</div>
           <h3>Whenever You Feel Alone...</h3>
           <p>Even when I'm not sitting next to you, I'm cheering the loudest for you.</p>
-          <p style="font-weight:700; color:var(--indigo);">Text me a random emoji right now and I'll reply with love (or a terrible joke).</p>
+          <p style="font-weight:700; color:var(--gold-soft);">Text me a random emoji right now and I'll reply with love (or a terrible joke).</p>
         `;
       } else if (type === 'overwhelmed') {
         modalBody.innerHTML = `
           <div class="modal-icon">🌿</div>
           <h3>Pause for 12 Seconds</h3>
           <p>Nothing on that screen is more important than your peace.</p>
-          <div class="breath-wrap">
-            <div class="breath-circle" id="breathCircle">Inhale...</div>
-          </div>
+          <div class="breath-circle" id="breathCircle">Inhale...</div>
           <p style="font-size:0.85rem; color:var(--muted);">Inhale 4s &bull; Hold 4s &bull; Exhale 4s</p>
         `;
         startBreathing();
@@ -882,16 +1044,13 @@
           <div class="modal-icon">🎟️</div>
           <h3>Official Gupchup Voucher</h3>
           <div class="coupon-box">
-            <div class="coupon-title">Unlimited Panipuri &amp; Hugs Coupon</div>
+            <div style="font-weight:800; color:var(--turmeric); margin-bottom:6px;">Unlimited Panipuri &amp; Hugs Coupon</div>
             <p style="margin-bottom:6px; font-size:0.9rem;">Issued exclusively to: <strong>Jhunu</strong></p>
-            <p style="margin-bottom:0; font-size:0.88rem; color:var(--muted);">
-              Redeemable for 1 extra-spicy plate of panipuri + dry sukha puri at the end + unlimited hugs.
-            </p>
+            <p style="margin-bottom:0; font-size:0.86rem; color:var(--muted);">Redeemable for 1 extra-spicy plate of panipuri + dry sukha puri at the end + unlimited hugs.</p>
           </div>
-          <button class="claim-btn" id="claimBtn" onclick="claimCoupon(this)">Claim Coupon</button>
+          <button class="claim-btn" onclick="claimCoupon(this)">Claim Coupon</button>
         `;
       }
-
       modalOverlay.classList.add('open');
     }
 
@@ -899,61 +1058,49 @@
       const circle = document.getElementById('breathCircle');
       if (!circle) return;
       let phase = 0;
-      const runPhase = () => {
-        if (phase === 0) {
-          circle.textContent = 'Inhale...';
-          circle.style.transform = 'scale(1.28)';
-        } else if (phase === 1) {
-          circle.textContent = 'Hold...';
-          circle.style.transform = 'scale(1.28)';
-        } else {
-          circle.textContent = 'Exhale...';
-          circle.style.transform = 'scale(0.95)';
-        }
+      const tick = () => {
+        if (phase === 0) { circle.textContent = 'Inhale...'; circle.style.transform = 'scale(1.28)'; }
+        else if (phase === 1) { circle.textContent = 'Hold...'; circle.style.transform = 'scale(1.28)'; }
+        else { circle.textContent = 'Exhale...'; circle.style.transform = 'scale(0.95)'; }
         phase = (phase + 1) % 3;
       };
-      setTimeout(runPhase, 100);
-      breathTimer = setInterval(runPhase, 4000);
+      setTimeout(tick, 100);
+      breathTimer = setInterval(tick, 4000);
     }
 
     function claimCoupon(btn) {
       if (btn.classList.contains('claimed')) return;
       btn.classList.add('claimed');
-      btn.textContent = 'Coupon Claimed! Send a screenshot to collect.';
-      const rect = btn.getBoundingClientRect();
-      launchConfetti(rect.left + rect.width / 2, rect.top, 110);
+      btn.textContent = 'Claimed! Send a screenshot to collect.';
+      const r = btn.getBoundingClientRect();
+      launchConfetti(r.left + r.width / 2, r.top, 120);
     }
 
     function closeModal() {
       clearInterval(breathTimer);
       modalOverlay.classList.remove('open');
     }
-
     function closeOnOverlay(e) {
       if (e.target === modalOverlay) closeModal();
     }
 
     // ---------- Stargazing Night Sky ----------
     const starsLayer = document.getElementById('starsLayer');
-    const nightSky = document.getElementById('nightSky');
     const wishBtn = document.getElementById('wishBtn');
     const wishToast = document.getElementById('wishToast');
 
-    function createStars(count = 75) {
-      for (let i = 0; i < count; i++) {
-        const star = document.createElement('span');
-        star.className = 'star';
-        const size = 1 + Math.random() * 2.5;
-        star.style.width = size + 'px';
-        star.style.height = size + 'px';
-        star.style.left = Math.random() * 100 + '%';
-        star.style.top = Math.random() * 100 + '%';
-        star.style.setProperty('--dur', (2 + Math.random() * 3.5) + 's');
-        star.style.animationDelay = Math.random() * 4 + 's';
-        starsLayer.appendChild(star);
-      }
+    for (let i = 0; i < 110; i++) {
+      const star = document.createElement('span');
+      star.className = 'star';
+      const s = 1 + Math.random() * 2.6;
+      star.style.width = s + 'px';
+      star.style.height = s + 'px';
+      star.style.left = Math.random() * 100 + '%';
+      star.style.top = Math.random() * 100 + '%';
+      star.style.setProperty('--dur', (2 + Math.random() * 3.5) + 's');
+      star.style.animationDelay = Math.random() * 4 + 's';
+      starsLayer.appendChild(star);
     }
-    createStars(80);
 
     function spawnShootingStar() {
       const s = document.createElement('span');
@@ -963,29 +1110,25 @@
       starsLayer.appendChild(s);
       setTimeout(() => s.remove(), 1200);
     }
+    setInterval(spawnShootingStar, 4000);
 
-    setInterval(spawnShootingStar, 4500);
-
-    const wishMessages = [
+    const wishes = [
       "Wish granted: Your dream job is already on its way.",
       "Wish granted: Extra sukha puri at the end of your next gupchup plate.",
       "Wish granted: A cozy hug from me whenever you want it."
     ];
-    let wishIdx = 0;
+    let wIdx = 0;
 
     wishBtn.addEventListener('click', (e) => {
       e.stopPropagation();
       spawnShootingStar();
-      setTimeout(spawnShootingStar, 250);
-      wishToast.textContent = wishMessages[wishIdx % wishMessages.length];
-      wishIdx++;
-      const rect = wishBtn.getBoundingClientRect();
-      launchConfetti(rect.left + rect.width / 2, rect.top, 45);
+      setTimeout(spawnShootingStar, 220);
+      wishToast.textContent = wishes[wIdx++ % wishes.length];
+      const r = wishBtn.getBoundingClientRect();
+      launchConfetti(r.left + r.width / 2, r.top, 60);
     });
 
-    nightSky.addEventListener('click', () => {
-      spawnShootingStar();
-    });
+    document.getElementById('nightSky').addEventListener('click', spawnShootingStar);
   </script>
 </body>
 </html>
